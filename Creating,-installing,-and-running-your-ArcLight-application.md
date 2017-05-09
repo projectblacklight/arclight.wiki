@@ -7,7 +7,7 @@ To create your ArcLight application, you can start by running the ArcLight gener
 $ rails new my-app -m https://raw.githubusercontent.com/sul-dlss/arclight/master/template.rb
 ```
 
-This will create a new ArcLight application in a directory `my-app`.
+This will create a new ArcLight application in a directory `my-app` and it takes a few minutes.
 
 Next, change directory into the new application's directory and install the Ruby dependencies.
 
