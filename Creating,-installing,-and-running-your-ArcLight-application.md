@@ -18,7 +18,7 @@ $ bundle install
 ArcLight uses [Apache Solr](http://lucene.apache.org/solr/) for search. To quickly setup Solr for your ArcLight instance, install the [solr_wrapper](https://github.com/cbeer/solr_wrapper) gem.
 
 ```sh
-$ gem install solr_wrapper`
+$ gem install solr_wrapper
 ```
 
 To start the server, after installing the gem you can run the `solr_wrapper` command from the applications directory.
