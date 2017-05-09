@@ -1,3 +1,5 @@
+Note: Setting up a development environment for ArcLight is outside the scope of this document. Checkout [https://gorails.com/setup](https://gorails.com/setup) for help in installing Ruby, Git, and Rails.
+
 To create your ArcLight application, you can start by running the ArcLight generator:
 
 ```sh
