@@ -1,3 +1,5 @@
+## Getting started: creating a new ArcLight app
+
 Note: Setting up a development environment for ArcLight is outside the scope of this document. Checkout [https://gorails.com/setup](https://gorails.com/setup) for help in installing Ruby, Git, and Rails.
 
 To create your ArcLight application, you can start by running the ArcLight generator:
@@ -6,8 +8,9 @@ To create your ArcLight application, you can start by running the ArcLight gener
 # switch out "my-app" for the location you want to install the application to
 $ rails new my-app -m https://raw.githubusercontent.com/sul-dlss/arclight/master/template.rb
 ```
-
 This will create a new ArcLight application in a directory `my-app` and it takes a few minutes.
+
+## Install your application's dependencies
 
 Next, change directory into the new application's directory and install the Ruby dependencies.
 
@@ -15,6 +18,7 @@ Next, change directory into the new application's directory and install the Ruby
 $ cd my-app
 $ bundle install
 ```
+
 ArcLight uses [Apache Solr](http://lucene.apache.org/solr/) for search. To quickly setup Solr for your ArcLight instance, install the [solr_wrapper](https://github.com/cbeer/solr_wrapper) gem.
 
 ```sh
@@ -31,14 +35,15 @@ Solr is now running!
 
 To run your ArcLight application you will need to open up a new terminal session (because we want to keep the Solr server running).
 
-```sh
+```bash
 # make sure to cd back to your application
 $ cd my-app
 ```
 You can then run the ArcLight rails application using the following command:
 
-```sh
+```bash
 $ rails s
 ```
-The server can be stopped by pressing <kbd>CTRL</kbd>+<kbd>c</kbd>
+
+By default, the ArcLight application will be accessible at <http://localhost:3000/>. The server can be stopped by pressing <kbd>CTRL</kbd>+<kbd>c</kbd>
 
