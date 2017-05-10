@@ -16,7 +16,7 @@ $ wget -P eads/ https://raw.githubusercontent.com/sul-dlss/arclight/master/spec/
 
 ## Repository configuration
 
-Next we need to run our indexing task and tell the task which "Repository" the EAD file is linked to. By default, your ArcLight application should have a file `config/repositories.yml` that was generated. This file contains information about the repositories that should be displayed. For example ead `alphaomegaalpha.xml` we want to link it to the first repository in that file, `nlm`:
+Next we need to run our indexing task and tell the task which "Repository" the EAD file is linked to. By default, your ArcLight application should have a file `config/repositories.yml` that was generated. This file contains information about the repositories for your instance. For example, in the EAD `alphaomegaalpha.xml` we want to link it to the first repository in that file, `nlm`:
 
 ```yml
 nlm:
@@ -34,9 +34,11 @@ nlm:
   thumbnail_url: "https://collections.nlm.nih.gov/pageturnerserver/ajaxp?theurl=http://localhost:8080/fedora/get/nlm:nlmuid-101421040-img/THUMB"
 ```
 
-## Indexing a signle file
+We recommend that your `config/repositories.yml` contain only the repositories for which you have EADs to index.
 
-We can now use the index task in ArcLight to index our EAD.
+## Indexing a single file
+
+We can now use the `arclight:index` task in ArcLight to index our EAD.
 
 ```bash
 $ FILE=./eads/alphaomegaalpha.xml REPOSITORY_ID=nlm bundle exec rake arclight:index
@@ -46,11 +48,11 @@ Indexed ./eads/alphaomegaalpha.xml (in 0.837 secs).
 
 ## Adding more finding aids and repositories
 
-You can add new repositories to the `repositories.yml` file. The key that begins a repository is the same value you will use as the `REPOSITORY_ID` in the indexing rake task.
+You can add new repositories to the `config/repositories.yml` file. The key that begins a repository is the same value you will use as the `REPOSITORY_ID` in the indexing rake task.
 
-For convenience you can separate EADs by directory and run the `rake arclight:index_dir` using the `DIR` and `REPOSITORY_ID` environment variables to index files all to the same repository:
+We recommend that you organize EADs by repository and put them all in a directory using the repository's key. Then, run the `rake arclight:index_dir` using the `DIR` and `REPOSITORY_ID` environment variables to index files _all_ to the same repository:
 
 ```bash
-# this assumes there's a directory with EAD files called /tmp/sul-spec, and a repository configured with the ID "SPEC"
-$ DIR=/tmp/sul-spec REPOSITORY_ID=SPEC bundle exec rake arclight:index_dir
+# this assumes there's a directory with EAD files called /tmp/sul-spec, and a repository configured with the ID "spec"
+$ DIR=/tmp/sul-spec REPOSITORY_ID=spec bundle exec rake arclight:index_dir
 ```
