@@ -59,7 +59,7 @@ $ DIR=/tmp/sul-spec REPOSITORY_ID=spec bundle exec rake arclight:index_dir
 
 ## Advanced: Using another Solr instance
 
-If you have another Solr instance that you are using that's not on the localhost, you can provide the `SOLR_URL` environment variable to index into that service:
+If you have another Solr instance that you are using that's not on the default location on localhost, you can provide the `SOLR_URL` environment variable to index into that service:
 
 ```bash
 SOLR_URL=http://solr.example.com/solr FILE=myead.xml REPOSITORY_ID=myid bundle exec rake arclight:index
