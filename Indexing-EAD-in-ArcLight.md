@@ -56,3 +56,11 @@ We recommend that you organize EADs by repository and put them all in a director
 # this assumes there's a directory with EAD files called /tmp/sul-spec, and a repository configured with the ID "spec"
 $ DIR=/tmp/sul-spec REPOSITORY_ID=spec bundle exec rake arclight:index_dir
 ```
+
+## Advanced: Using another Solr instance
+
+If you have another Solr instance that you are using that's not on the localhost, you can provide the `SOLR_URL` environment variable to index into that service:
+
+```bash
+SOLR_URL=http://solr.example.com/solr FILE=myead.xml REPOSITORY_ID=myid bundle exec rake arclight:index
+```
