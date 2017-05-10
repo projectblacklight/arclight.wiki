@@ -25,6 +25,8 @@ ArcLight uses [Apache Solr](http://lucene.apache.org/solr/) for search. To quick
 $ gem install solr_wrapper
 ```
 
+## Starting the server
+
 To start the server, after installing the gem you can run the `solr_wrapper` command from the applications directory.
 
 ```sh
