@@ -4,7 +4,7 @@ ArcLight is a Rails engine that builds on [Blacklight](http://projectblacklight.
 
 ## Getting started
 
-* [Creating, installing, and running your ArcLight application]()
+* [Creating, installing, and running your ArcLight application](https://github.com/sul-dlss/arclight/wiki/Creating,-installing,-and-running-your-ArcLight-application)
 * [Indexing EAD in ArcLight](https://github.com/sul-dlss/arclight/wiki/Indexing-EAD-in-ArcLight)
 
 ## Additional resources
