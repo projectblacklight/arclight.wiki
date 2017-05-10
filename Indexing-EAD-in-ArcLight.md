@@ -54,7 +54,7 @@ We recommend that you organize EADs by repository and put them all in a director
 
 ```bash
 # this assumes there's a directory with EAD files called /tmp/sul-spec, and a repository configured with the ID "spec"
-$ DIR=/tmp/sul-spec REPOSITORY_ID=spec bundle exec rake arclight:index_dir
+$ DIR=/tmp/sul-spec REPOSITORY_ID=sul-spec bundle exec rake arclight:index_dir
 ```
 
 ## Advanced: Using another Solr instance
