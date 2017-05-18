@@ -1,5 +1,12 @@
 Now that you have your ArcLight application up and running, we need to index data into it.
 
+## EAD requirements
+
+Currently, ArcLight's indexer expects the following:
+
+* Valid and well-formed EAD 2002 according to its XSD schema
+* All components (e.g. `<c/>`, `<c01/>`, etc.) have an `id` attribute
+
 ## Download sample EAD
 
 First we need to download or access our EAD's. Let's create a directory where we can store these within our application.
