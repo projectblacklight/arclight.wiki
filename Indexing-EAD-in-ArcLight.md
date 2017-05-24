@@ -12,13 +12,13 @@ Currently, ArcLight's indexer expects the following:
 First we need to download or access our EAD's. Let's create a directory where we can store these within our application.
 
 ```bash
-$ mkdir eads
+mkdir eads
 ```
 Now let's add some data there.
 
 ```bash
 # This command will save one of our test datasets to the directory you just created
-$ wget -P eads/ https://raw.githubusercontent.com/sul-dlss/arclight/master/spec/fixtures/ead/nlm/alphaomegaalpha.xml
+wget -P eads/ https://raw.githubusercontent.com/sul-dlss/arclight/master/spec/fixtures/ead/nlm/alphaomegaalpha.xml
 ```
 
 ## Repository configuration
@@ -48,7 +48,7 @@ We recommend that your `config/repositories.yml` contain only the repositories f
 We can now use the `arclight:index` task in ArcLight to index our EAD.
 
 ```bash
-$ FILE=./eads/alphaomegaalpha.xml REPOSITORY_ID=nlm bundle exec rake arclight:index
+FILE=./eads/alphaomegaalpha.xml REPOSITORY_ID=nlm bundle exec rake arclight:index
 Loading ./eads/alphaomegaalpha.xml into index...
 Indexed ./eads/alphaomegaalpha.xml (in 0.837 secs).
 ```
@@ -61,7 +61,7 @@ We recommend that you organize EADs by repository and put them all in a director
 
 ```bash
 # this assumes there's a directory with EAD files called /tmp/sul-spec, and a repository configured with the ID "spec"
-$ DIR=/tmp/sul-spec REPOSITORY_ID=sul-spec bundle exec rake arclight:index_dir
+DIR=/tmp/sul-spec REPOSITORY_ID=sul-spec bundle exec rake arclight:index_dir
 ```
 
 ## Advanced: Using another Solr instance
