@@ -2,7 +2,7 @@ Arclight provides the ability for a downstream application to configure their ow
 
 
 ## Default Viewer
-The default/reference implementation is a simple oEmbed based viewer.  This viewer works by checking for `link[rel="alternate"]` tags in the document with a type of `type` of `application/json+oembed` _[1]_.  The url referenced in that `link` will then be requested, and the `html` described in the oEmbed rich-type response will be injected into the document page. The oEmbed implementation that ships with Arclight can be configured to exclude certain url patterns that will be known to not contain oEmbed responses (e.g. PDF or PowerPoint) _[2]_.
+The default/reference implementation is a simple oEmbed based viewer.  This viewer works by checking for `link[rel="alternate"]` tags in the document with a type of `type` of `application/json+oembed` _[[1](#notes)]_.  The url referenced in that `link` will then be requested, and the `html` described in the oEmbed rich-type response will be injected into the document page. The oEmbed implementation that ships with Arclight can be configured to exclude certain url patterns that will be known to not contain oEmbed responses (e.g. PDF or PowerPoint) _[[2](#notes)]_.
 
 ## Configuring Your Own Viewer
 A downstream application can configure their own class to handle a local viewer implementation. This can be accomplished by changing the `Arclight::Engine.config.viewer_class` in an initializer.
@@ -28,7 +28,7 @@ class MyApplicationViewer
   end
 end
 ```
-This is where you can add logic about how to get at the necessary data from your document to render a viewer. A very simple example would be if you parsed out an image url that was defined in the EAD into a solr field in your indexing logic _[3]_. You could add a method to your viewer like:
+This is where you can add logic about how to get at the necessary data from your document to render a viewer. A very simple example would be if you parsed out an image url that was defined in the EAD into a solr field in your indexing logic _[[3](#notes)]_. You could add a method to your viewer like:
 
 ```ruby
 class MyApplicationViewer
