@@ -28,7 +28,7 @@ class MyApplicationViewer
   end
 end
 ```
-This is where you can add logic about how to get at the necessary data from your document to render a viewer. A very simple example would be if you parsed out an image url that was defined in the EAD into a solr field in your indexing logic. You could add a method to your viewer like _(3)_:
+This is where you can add logic about how to get at the necessary data from your document to render a viewer. A very simple example would be if you parsed out an image url that was defined in the EAD into a solr field in your indexing logic _(3)_. You could add a method to your viewer like:
 
 ```ruby
 class MyApplicationViewer
