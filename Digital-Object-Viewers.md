@@ -28,7 +28,7 @@ class MyApplicationViewer
   end
 end
 ```
-This is where you can add logic about how to get at the necessary data from your document to render a viewer. A very simple example would be if you parsed out an image url that was defined in the EAD into a solr field in your indexing logic. You could add a method to your viewer like:
+This is where you can add logic about how to get at the necessary data from your document to render a viewer. A very simple example would be if you parsed out an image url that was defined in the EAD into a solr field in your indexing logic. You could add a method to your viewer like _(3)_:
 
 ```ruby
 class MyApplicationViewer
@@ -55,3 +55,4 @@ The partial will receive an instance of viewer class as a local so any accessors
 ##### Notes
 1. This requires that the resource has CORS enabled.
 1. All resources that are not CORS enabled will fail the pre-flight check, and won't have the full contents requested either.
+1. Arclight provides a `digital_objects` method on the SolrDocument model that already gathers the `dao` data for you that will most likely be used in place of fetching fields directly out of the index as is in this example.
