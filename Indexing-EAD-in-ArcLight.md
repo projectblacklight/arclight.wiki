@@ -46,6 +46,26 @@ nlm:
 
 We recommend that your `config/repositories.yml` contain only the repositories for which you have EADs to index.
 
+### Configuring a repository for Google Form Requests
+
+ArcLight Repositories can be configured to enable items to be requestable through Google Forms. To enable this functionality, please provide the following keys in your configured repository in `config/repository.yml`:
+
+ - `google_request_url` - this url is the url to the user facing version of your request form
+ - `google_request_mappings` - this string represents an encoded form field mapping for your custom form fields and ArcLight. The configurable ArcLight fields are:
+    - `collection_name`
+    - `collection_creator`
+    - `eadid`
+    - `containers`
+
+To get the Google Form field identifiers, use the "pre-filled" form to get a crafted url with a similar format to the `google_request_mappings` format. See [Google Forms support](https://support.google.com/docs/answer/2839588?hl=en) for more information.
+
+An example of a correctly configured form looks like this:
+
+```yml
+  google_request_url: 'https://docs.google.com/a/stanford.edu/forms/d/e/1FAIpQLSeOamhY_IcFw4sPnz0ddwWWkrPaHbM5wp7JVbOLOL_mIusEyw/viewform'
+  google_request_mappings: "document_url=entry.1980510262&collection_name=entry.619150170&collection_creator=entry.14428541&eadid=entry.996397105&containers=entry.1125277048&title=entry.862815208"
+```
+
 ## Indexing a single file
 
 We can now use the `arclight:index` task in ArcLight to index our EAD.
@@ -73,24 +93,4 @@ If you have another Solr instance that you are using that's not on the default l
 
 ```bash
 SOLR_URL=http://solr.example.com/solr FILE=myead.xml REPOSITORY_ID=myid bundle exec rake arclight:index
-```
-
-# Configuring a repository for Google Form Requests
-
-ArcLight Repositories can be configured to enable items to be requestable through Google Forms. To enable this functionality, please provide the following keys in your configured repository in `config/repository.yml`:
-
- - `google_request_url` - this url is the url to the user facing version of your request form
- - `google_request_mappings` - this string represents an encoded form field mapping for your custom form fields and ArcLight. The configurable ArcLight fields are:
-    - `collection_name`
-    - `collection_creator`
-    - `eadid`
-    - `containers`
-
-To get the Google Form field identifiers, use the "pre-filled" form to get a crafted url with a similar format to the `google_request_mappings` format. See [Google Forms support](https://support.google.com/docs/answer/2839588?hl=en) for more information.
-
-An example of a correctly configured form looks like this:
-
-```yml
-  google_request_url: 'https://docs.google.com/a/stanford.edu/forms/d/e/1FAIpQLSeOamhY_IcFw4sPnz0ddwWWkrPaHbM5wp7JVbOLOL_mIusEyw/viewform'
-  google_request_mappings: "document_url=entry.1980510262&collection_name=entry.619150170&collection_creator=entry.14428541&eadid=entry.996397105&containers=entry.1125277048&title=entry.862815208"
 ```
