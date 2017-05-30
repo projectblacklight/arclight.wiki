@@ -8,4 +8,4 @@ Then, you will want to re-index all of your content -- see [Indexing EAD in ArcL
 
 ### Common problems
 
-* If the upgrade changes the Solr configuration and you have your own instance of Solr, you will need to copy the `solr/` configuration files manualy.
+* If the upgrade changes the Solr configuration and you have your own instance of Solr (i.e., not using `solr_wrapper`), you will need to copy the `solr/` configuration files manualy.
