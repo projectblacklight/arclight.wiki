@@ -3,3 +3,5 @@ To upgrade your ArcLight application:
 ```
 rails generate arclight:update
 ```
+
+Then, you will want to re-index all of your content -- see [Indexing EAD in ArcLight](https://github.com/sul-dlss/arclight/wiki/Indexing-EAD-in-ArcLight) for details.
