@@ -94,3 +94,12 @@ If you have another Solr instance that you are using that's not on the default l
 ```bash
 SOLR_URL=http://solr.example.com/solr FILE=myead.xml REPOSITORY_ID=myid bundle exec rake arclight:index
 ```
+
+## Advanced: Purging your Solr instance
+
+Normal indexing will overwrite your content with the ArcLight index software. You may, however, want to remove _all_ of your Solr documents if your content has changed, then re-index your current content.
+
+```
+bundle exec rake arclight:destroy_index_docs
+bundle exec rake arclight:index ...
+```
