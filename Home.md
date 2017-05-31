@@ -1,6 +1,6 @@
 # ArcLight
 
-ArcLight is a Rails engine that builds on [Blacklight](http://projectblacklight.org/) to provide a discover interface for archival material. The ArcLight team has been working in building a [minimum viable product](https://wiki.duraspace.org/display/hydra/ArcLight+MVP) during an eight week work cycle. 
+ArcLight is a Rails engine that builds on [Blacklight](http://projectblacklight.org/) to provide a discovery interface for archival material. The ArcLight team has been working in building a [minimum viable product](https://wiki.duraspace.org/display/hydra/ArcLight+MVP) during an eight week work cycle. 
 
 ## Getting started
 
