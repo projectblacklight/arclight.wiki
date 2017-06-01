@@ -6,6 +6,7 @@ Currently, ArcLight's indexer expects the following:
 
 * Valid and well-formed EAD 2002 according to its XSD schema
 * All components (e.g. `<c/>`, `<c01/>`, etc.) have an `id` attribute
+* All components have at least a `<unittitle/>` or `<unitdate/>`
 
 ## Download sample EAD
 
