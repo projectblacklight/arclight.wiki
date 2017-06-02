@@ -90,7 +90,7 @@ DIR=/tmp/sul-spec REPOSITORY_ID=sul-spec bundle exec rake arclight:index_dir
 
 ## Configuring Downloads for Collections
 
-We use a `downloads.yml` for showing download PDF and EAD links. For example, if you have a Collection with the `<unitid>` of "MS C 271", you would provide links to the downloads and their sizes like so:
+We use the `config/downloads.yml` file for configuration of how we show download PDF and EAD links. For example, if you have a Collection with the `<unitid>` of "MS C 271", you would provide links to the downloads and their sizes like so:
 
 ```yml
 MS C 271:
