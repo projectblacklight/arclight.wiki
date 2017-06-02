@@ -88,6 +88,20 @@ We recommend that you organize EADs by repository and put them all in a director
 DIR=/tmp/sul-spec REPOSITORY_ID=sul-spec bundle exec rake arclight:index_dir
 ```
 
+## Configuring Downloads for Collections
+
+We use a `downloads.yml` for showing download PDF and EAD links. For example, if you have a Collection with the `<unitid>` of "MS C 271", you would provide links to the downloads and their sizes like so:
+
+```yml
+MS C 271:
+  pdf:
+    href: 'http://example.com/MS+C+271.pdf'
+    size: '1.23MB'
+  ead:
+    href: 'http://example.com/MS+C+271.xml'
+    size: 123456
+```
+
 ## Advanced: Using another Solr instance
 
 If you have another Solr instance that you are using that's not on the default location on localhost, you can provide the `SOLR_URL` environment variable to index into that service:
