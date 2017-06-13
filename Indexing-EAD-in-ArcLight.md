@@ -4,9 +4,9 @@ Now that you have your ArcLight application up and running, we need to index dat
 
 Currently, ArcLight's indexer expects the following:
 
-* Valid and well-formed EAD 2002 according to its XSD schema
-* All components (e.g. `<c/>`, `<c01/>`, etc.) have an `id` attribute
-* All components have at least a `<unittitle/>` or `<unitdate/>`
+* Valid and well-formed EAD 2002 according to its XSD schema. If we can't parse the finding aid, we can't index it.
+* All components (e.g. `<c/>`, `<c01/>`, etc.) have an `id` attribute. These `id` attributes are required to generate the "slug" used for URLs for the individual components. (See [issue #446](https://github.com/sul-dlss/arclight/issues/446) for more information.)  
+* All components have at least a `<unittitle/>` or `<unitdate/>`. Without either, we won't be able to display anything!
 
 ## Download sample EAD
 
