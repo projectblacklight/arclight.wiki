@@ -19,6 +19,7 @@
   * Lists all the repositories available at given institution
   * Shows a title, location, email address, collection count and description for each repository
   * Includes a *View more* button link that displays more details about the repository's collections
+* Digital object display (integrated into collection and component pages), currently using oEmbed
 * Collection Pages: Overview and Contents Tabs
   * Collection pages have *Overview* and *Contents* tabs; *Contents* shows only when children items are available.
   * On the Overview tab, the collection page displays sections for *summary, access and use, background, related, and indexed terms*
