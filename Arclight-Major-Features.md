@@ -3,7 +3,7 @@
 * Searching
   * Global search by keyword, name, place, subject or title
   * On search results page, sidebar facets for refining search results by collection, creator, date range, level, name, repository, place, subject, or access
-  * On search results page, sorting by relevance, data (ascending or descending), creator (A-Z or Z-A), and title (A-Z or Z-A)
+  * On search results page, sorting by relevance, date (ascending or descending), creator (A-Z or Z-A), and title (A-Z or Z-A)
   * On search results page, option to select items per page (default 10, 20, 50 or 100)
   * On search results page, buttons to select full or compact view of results
   * Search within collection
