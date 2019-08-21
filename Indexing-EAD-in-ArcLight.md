@@ -118,3 +118,11 @@ Normal indexing will overwrite your content with the ArcLight index software. Yo
 bundle exec rake arclight:destroy_index_docs
 bundle exec rake arclight:index ...
 ```
+
+## Using Traject
+
+Traject is the adopted new way forward for indexing content into ArcLight.
+
+```sh
+bundle exec traject -u http://127.0.0.1:8983/solr/blacklight-core -i xml -c lib/arclight/traject/ead2_config.rb spec/fixtures/ead/sample/large-components-list.xml
+```
