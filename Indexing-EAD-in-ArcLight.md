@@ -5,8 +5,11 @@ Now that you have your ArcLight application up and running, we need to index dat
 Currently, ArcLight's indexer expects the following:
 
 * Valid and well-formed EAD 2002 according to its XSD schema. If we can't parse the finding aid, we can't index it. (Indexing DTD-compliant EAD 2002 might work, but we can't guarantee it.)
-* All components (e.g. `<c/>`, `<c01/>`, etc.) have an `id` attribute. These `id` attributes are required to generate the "slug" used for URLs for the individual components. (See [issue #446](https://github.com/sul-dlss/arclight/issues/446) for more information.)  
 * All components have at least a `<unittitle/>` or `<unitdate/>`. Without either, we won't be able to display anything!
+
+## EAD recommendations
+
+* Components should all have unique IDs applied to them.  These IDs are used as "slugs" for the identifiers of the documents in Arclight.  Maintaining these identifiers allows an EAD to be updated and re-indexed while maintaining the URL that the component resides at (retaining any user bookmarks, etc).  We will mint IDs for components that do not have them, but this is done using the location of the component w/i the hierarchy of the EAD.  This means if components are moved around, the metadata that resides at a given URL may change in unexpected ways. See `Customizing behavior of indexing components w/o IDs` below for more info.
 
 ## Download sample EAD
 
@@ -118,6 +121,27 @@ Normal indexing will overwrite your content with the ArcLight index software. Yo
 bundle exec rake arclight:destroy_index_docs
 bundle exec rake arclight:index ...
 ```
+
+## Advanced: Customizing behavior of indexing components w/o IDs
+While it is highly recommended that you index EAD that has consistent IDs for all components, we do mint an ID for you if we encounter a component without an ID.  This can be customized in a few ways.
+
+By default, the indexer will use something similar to an xpath to the component (but including indexes to make sure always have a unique value for each component) and uses SHA1 to create a hexdigest.  This will then be added to the ID of the collection to generate the document ID (similar to other documents that have IDs).
+
+It's possible to use another algorithm by updating `Arclight::HashAbsoluteXpath.hash_algorithm`
+
+```ruby
+Arclight::HashAbsoluteXpath.hash_algorithm = Digest::SHA256
+```
+
+This can be any object that will respond to `#hexdigest` with the value to be hashed as the parameter and return the hashed value.
+
+An entirely different strategy can also be used by updating `Arclight::MissingIdStrategy.selected`
+
+```ruby
+Arclight::MissingIdStrategy.selected = MyMissingIdStrategy
+```
+
+The class being used as a strategy can take the XML node as a parameter to the initializer and must return the minted ID (minus the collection ID, which will be automatically added) in response to the `#to_hexdigest` method.
 
 ## Using Traject
 
