@@ -52,23 +52,42 @@ We recommend that your `config/repositories.yml` contain only the repositories f
 
 ### Configuring a repository for Google Form Requests
 
-ArcLight Repositories can be configured to enable items to be requestable through Google Forms. To enable this functionality, please provide the following keys in your configured repository in `config/repository.yml`:
+ArcLight Repositories can be configured to enable items to be requestable through Google Forms. To enable this functionality, please provide the following keys in your configured repository in `config/repository.yml` under the `request_types` key:
 
- - `google_request_url` - this url is the url to the user facing version of your request form
- - `google_request_mappings` - this string represents an encoded form field mapping for your custom form fields and ArcLight. The configurable ArcLight fields are:
+ - `request_url` - this url is the url to the user facing version of your request form
+ - `request_mappings` - this string represents an encoded form field mapping for your custom form fields and ArcLight. The configurable ArcLight fields are:
     - `collection_name`
     - `collection_creator`
     - `eadid`
     - `containers`
 
-To get the Google Form field identifiers, use the "pre-filled" form to get a crafted url with a similar format to the `google_request_mappings` format. See [Google Forms support](https://support.google.com/docs/answer/2839588?hl=en) for more information.
+To get the Google Form field identifiers, use the "pre-filled" form to get a crafted url with a similar format to the `request_mappings` format. See [Google Forms support](https://support.google.com/docs/answer/2839588?hl=en) for more information.
 
 An example of a correctly configured form looks like this:
 
 ```yml
-  google_request_url: 'https://docs.google.com/a/stanford.edu/forms/d/e/1FAIpQLSeOamhY_IcFw4sPnz0ddwWWkrPaHbM5wp7JVbOLOL_mIusEyw/viewform'
-  google_request_mappings: "document_url=entry.1980510262&collection_name=entry.619150170&collection_creator=entry.14428541&eadid=entry.996397105&containers=entry.1125277048&title=entry.862815208"
+  request_types:
+    google_form:
+      request_url: 'https://docs.google.com/a/stanford.edu/forms/d/e/1FAIpQLSeOamhY_IcFw4sPnz0ddwWWkrPaHbM5wp7JVbOLOL_mIusEyw/viewform'
+      request_mappings: "document_url=entry.1980510262&collection_name=entry.619150170&collection_creator=entry.14428541&eadid=entry.996397105&containers=entry.1125277048&title=entry.862815208"
 ```
+
+### Configuring a repository for Aeon Web EAD requests
+
+ArcLight Repositories can be configured to enable items to be requestable through Aeon Web EAD requests. To enable this functionality, please provide the following keys in your configured repository in `config/repository.yml` at the `request_types` key:
+
+ - `request_url` - this url is the url of the Aeon instance which will handle the request
+ - `request_mappings` - this string represents an encoded query params mapping for your request and ArcLight. This can contain a method name which is to be used as the EAD url.
+
+An example of a correctly configured form looks like this:
+
+```yml
+  request_types:
+    aeon_web_ead:
+      request_url: 'https://sample.request.com'
+      request_mappings: "Action=10&Form=31&Value=ead_url"
+```
+
 
 ## Indexing a single file
 
