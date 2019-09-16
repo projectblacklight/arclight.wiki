@@ -112,7 +112,17 @@ DIR=/tmp/sul-spec REPOSITORY_ID=sul-spec bundle exec rake arclight:index_dir
 
 ## Configuring Downloads for Collections
 
-We use the `config/downloads.yml` file for configuration of how we show download PDF and EAD links. For example, if you have a Collection with the `<unitid>` of "MS C 271", you would provide links to the downloads and their sizes like so:
+We use the `config/downloads.yml` file for configuration of how we provide download links to resources that can be generated from metadata indexed into the collection (e.g. PDF and EAD links).  Accessors from the SolrDocument class can be interpolated using the ruby string formatting `%{method_name}`.  This allows an Arclight implementer to use existing accessors to interpolate values or create their own to do any sort of custom URL generation that they would like (note that non-URL values will be URL escaped). 
+
+There is a default configuration that you can use to configure behavior for all collections.
+
+```yml
+default:
+  pdf:
+    href: http://example.com/%{unitid}.pdf
+```
+
+Collection specific behavior can be configured using the `<unitid>`.  For example, if you have a Collection with the `<unitid>` of "MS C 271", you would provide links to the downloads and their sizes like so:
 
 ```yml
 MS C 271:
@@ -122,6 +132,32 @@ MS C 271:
   ead:
     href: 'http://example.com/MS+C+271.xml'
     size: 123456
+```
+
+If you need to remove links to a specific collection (or disable by default and enable for specific collections) you can set the `disabled` key to `true`.  Note: the generated `downloads.yml` disables links by default.
+
+```yml
+MS C 271:
+  disabled: true
+```
+
+The size of the download can be hardcoded as the `size` key (as above), or an accessor on the solr document can be provided (as a string).  For instance, if you have a `#finding_aid_size` method on your SolrDocument class that can return the size for a file, you can reference that and it will be used to provide the size in the download link text (it is okay to not provide a size at all).
+
+```yml
+MS C 271:
+  pdf:
+    href: http://example.com/%{pdf_id}.pdf
+    size: finding_aid_size
+```
+
+There are custom values that can be interpolated into the URL as well.  Currently this includes `repository_id` which is the key that is being used in the `repositories.yml` configuration for that document's repository. 
+
+Since this is using string interpolation, the accessor can return the entire URL to be provided (and in this case, it will not escape the URL as it will w/ other values).
+
+```yml
+MS C 271:
+  pdf:
+    href: %{finding_aid_url}
 ```
 
 ## Advanced: Using another Solr instance
