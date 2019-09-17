@@ -112,17 +112,17 @@ DIR=/tmp/sul-spec REPOSITORY_ID=sul-spec bundle exec rake arclight:index_dir
 
 ## Configuring Downloads for Collections
 
-We use the `config/downloads.yml` file for configuration of how we provide download links to resources that can be generated from metadata indexed into the collection (e.g. PDF and EAD links).  Accessors from the SolrDocument class can be interpolated using the ruby string formatting `%{method_name}`.  This allows an Arclight implementer to use existing accessors to interpolate values or create their own to do any sort of custom URL generation that they would like (note that non-URL values will be URL escaped). 
+We use the `config/downloads.yml` file for configuration of how we provide download links to resources that can be generated from metadata indexed into the collection (e.g. PDF and EAD links).  Accessors from the SolrDocument class can be interpolated using the ruby string formatting `%{method_name}` when using the `template` key (instead of the `href` key).  This allows an Arclight implementer to use existing accessors to interpolate values or create their own to do any sort of custom URL generation that they would like (note that non-URL values will be URL escaped). 
 
 There is a default configuration that you can use to configure behavior for all collections.
 
 ```yml
 default:
   pdf:
-    href: http://example.com/%{unitid}.pdf
+    template: http://example.com/%{unitid}.pdf
 ```
 
-Collection specific behavior can be configured using the `<unitid>`.  For example, if you have a Collection with the `<unitid>` of "MS C 271", you would provide links to the downloads and their sizes like so:
+Collection specific behavior can be configured using the `<unitid>`.  For example, if you have a Collection with the `<unitid>` of "MS C 271", you would provide links to the downloads and their sizes like so (note this is not using interpolation so a plain `href` key can be provided):
 
 ```yml
 MS C 271:
@@ -146,7 +146,7 @@ The size of the download can be hardcoded as the `size` key (as above), or an ac
 ```yml
 MS C 271:
   pdf:
-    href: http://example.com/%{pdf_id}.pdf
+    template: http://example.com/%{pdf_id}.pdf
     size: finding_aid_size
 ```
 
@@ -157,7 +157,7 @@ Since this is using string interpolation, the accessor can return the entire URL
 ```yml
 MS C 271:
   pdf:
-    href: %{finding_aid_url}
+    template: %{finding_aid_url}
 ```
 
 ## Advanced: Using another Solr instance
