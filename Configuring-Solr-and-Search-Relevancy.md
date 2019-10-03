@@ -1,8 +1,9 @@
 ### Configuring Solr and Search Relevancy
 For documentation about configuring Solr in any Blacklight application, consult the [Blacklight wiki](https://github.com/projectblacklight/blacklight/wiki/Solr-Configuration).  
 [solrconfig.xml](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/solr/conf/solrconfig.xml) is mostly used for configuring the search relevancy and boosting settings.  
-[schema.xml](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/solr/conf/schema.xml) is mostly used for configuring how a document field should get parsed and analyzed.
-### Different options to modify the score of the documents in solr to get the most relevant results higher in the results list.  
+[schema.xml](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/solr/conf/schema.xml) is mostly used for configuring how a document field should get parsed and analyzed.    
+
+**Different options to modify the score of the documents in solr to get the most relevant results higher in the results list.**.     
 1. [Query Time](https://lucene.apache.org/solr/guide/8_2/the-standard-query-parser.html). 
 2. Query Time Boosting with the [Dismax Query Parser](https://lucene.apache.org/solr/guide/8_2/the-dismax-query-parser.html):
 * Using [Fields](https://lucene.apache.org/solr/guide/8_2/the-dismax-query-parser.html#qf-query-fields-parameter): The Dismax Query Parser QP (get more info) will create a query that will be executed on many different fields. It provides the ability to consider some fields more important than others with the “qf” (query fields) parameter. The same parameter is used to specify the different fileds on which to execute the user query.
