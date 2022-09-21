@@ -1,7 +1,7 @@
 ### Configuring Solr and Search Relevancy
 For documentation about configuring Solr in any Blacklight application, consult the [Blacklight wiki](https://github.com/projectblacklight/blacklight/wiki/Solr-Configuration).  
-[solrconfig.xml](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/solr/conf/solrconfig.xml) is mostly used for configuring the search relevancy and boosting settings.  
-[schema.xml](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/solr/conf/schema.xml) is mostly used for configuring how a document field should get parsed and analyzed.    
+[solrconfig.xml](https://github.com/projectblacklight/blacklight/blob/main/lib/generators/blacklight/templates/solr/conf/solrconfig.xml) is mostly used for configuring the search relevancy and boosting settings.  
+[schema.xml](https://github.com/projectblacklight/blacklight/blob/main/lib/generators/blacklight/templates/solr/conf/schema.xml) is mostly used for configuring how a document field should get parsed and analyzed.    
 
 **Different options to modify the score of the documents in solr to get the most relevant results higher in the results list.**.     
 1. [Query Time](https://lucene.apache.org/solr/guide/8_2/the-standard-query-parser.html). 
@@ -20,7 +20,7 @@ For documentation about configuring Solr in any Blacklight application, consult 
 For more control over how a search term gets processed by Solr, look at the documentation for [Understanding Analyzers, Tokenizers and Filters.](https://lucene.apache.org/solr/guide/8_1/understanding-analyzers-tokenizers-and-filters.html) Solr comes packaged with sample field configurations to handle searches in multiple languages.   
 
 **Suggestions**   
-Solr relevancy tests, [rspec-solr](https://github.com/sul-dlss/rspec-solr), [pul_solr](https://github.com/pulibrary/pul_solr/tree/master/solr_configs).   
+Solr relevancy tests, [rspec-solr](https://github.com/sul-dlss/rspec-solr), [pul_solr](https://github.com/pulibrary/pul_solr/tree/main/solr_configs).   
 Adding extra fields to boost exact matches: left-anchor fields, exact title fields.   
-Exclude some words from stemming - [protwords.txt](https://github.com/projectblacklight/arclight/blob/master/solr/conf/protwords.txt).   
+Exclude some words from stemming - [protwords.txt](https://github.com/projectblacklight/arclight/blob/main/solr/conf/protwords.txt).   
 Have a version of the field that does language analysis and one that leaves it unchanged, example from [PUL catalog](https://github.com/pulibrary/pul_solr/blob/739c5667e823e24576f3706839c8c04d54fa3985/solr_configs/catalog-production/conf/schema.xml#L674).   
