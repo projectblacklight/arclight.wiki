@@ -4,7 +4,7 @@ To upgrade your ArcLight application:
 rails generate arclight:update
 ```
 
-Then, you will want to re-index all of your content -- see [Indexing EAD in ArcLight](https://github.com/sul-dlss/arclight/wiki/Indexing-EAD-in-ArcLight) for details. Also, you can look at our ArcLight MVP demo github repository for an example of the [indexing strategy](https://github.com/sul-dlss/arclight-demo/blob/master/Rakefile#L33).
+Then, you will want to re-index all of your content -- see [Indexing EAD in ArcLight](https://github.com/projectblacklight/arclight/wiki/Indexing-EAD-in-ArcLight) for details. Also, you can look at our ArcLight MVP demo github repository for an example of the [indexing strategy](https://github.com/sul-dlss/arclight-demo/blob/master/Rakefile#L33).
 
 ### Common problems
 
@@ -12,4 +12,4 @@ Then, you will want to re-index all of your content -- see [Indexing EAD in ArcL
 
 ### Integrating Advanced Search
 
-The ArcLight MVP does not include an advanced search feature, but there is an advanced search plugin to Blacklight. See  https://github.com/sul-dlss/arclight/issues/248 for a discussion on what's needed to use it.
+The ArcLight MVP does not include an advanced search feature, but there is an advanced search plugin to Blacklight. See  https://github.com/projectblacklight/arclight/issues/248 for a discussion on what's needed to use it.
