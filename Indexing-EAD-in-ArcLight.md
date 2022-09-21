@@ -22,7 +22,7 @@ Now let's add some data there.
 
 ```bash
 # This command will save one of our test datasets to the directory you just created
-wget -P eads/ https://raw.githubusercontent.com/sul-dlss/arclight/master/spec/fixtures/ead/nlm/alphaomegaalpha.xml
+wget -P eads/ https://raw.githubusercontent.com/projectblacklight/arclight/main/spec/fixtures/ead/nlm/alphaomegaalpha.xml
 ```
 
 ## Repository configuration
