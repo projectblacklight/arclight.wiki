@@ -19,13 +19,24 @@ cd my-app
 bundle install
 ```
 
+### Bundling CSS
+
+If you are using `cssbundling-rails` you need to get the SASS files from npm. You can do this by adding:
+```bash
+npm install arclight # or yarn add arclight
+```
+You can then import into your application's main SASS file:
+```scss
+@import 'arclight/app/assets/stylesheets/arclight/application';
+```
+
+## Starting the server
+
 ArcLight uses [Apache Solr](http://lucene.apache.org/solr/) for search. To quickly setup Solr for your ArcLight instance, install the [solr_wrapper](https://github.com/cbeer/solr_wrapper) gem.
 
 ```bash
 gem install solr_wrapper
 ```
-
-## Starting the server
 
 To start the server, after installing the gem you can run the `solr_wrapper` command from the applications directory.
 
