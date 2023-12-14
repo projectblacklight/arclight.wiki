@@ -198,7 +198,7 @@ Arclight::MissingIdStrategy.selected = MyMissingIdStrategy
 
 The class being used as a strategy can take the XML node as a parameter to the initializer and must return the minted ID (minus the collection ID, which will be automatically added) in response to the `#to_hexdigest` method.
 
-## Advanced: `component_identifier_format in ArcLight`
+## Advanced: `component_identifier_format` in ArcLight
 ArcLight has default configuration for how IDs are minted for components from an EAD. These are used internally in the application for navigation. As of a breaking change in [this PR](https://github.com/projectblacklight/arclight/pull/1478), the default format for component IDs includes an underscore: `<root_id>_<ref_id>`. Here `root_id` is the root EAD document, and `ref_id` is a particular component in the hierarchy. In practice this looks something like `umich-bhl-851981_aspace_ffa8f2e89cab96c9fa8c25b55ddb1e16`.
 
 ### How to `customize component_identifier_format`
