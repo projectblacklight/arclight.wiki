@@ -226,8 +226,7 @@ provide 'component_identifier_format', '%<root_id>s%<ref_id>s’
 ### For implementers upgrading beyond v1.0.1
 To incorporate the changes merged in [this PR](https://github.com/projectblacklight/arclight/pull/1478) and start to use underscores in your component IDs, you will need to run a full reindex because these IDs are stored in Solr. Without doing this, navigating an EAD tree of components will break with routes not found (ArcLight will be looking for `/catalog/aoa271_aspace_24d96d896c187b4e90ebb6c910f0462f` when your component is stored as `/catalog/aoa271aspace_24d96d896c187b4e90ebb6c910f0462f`).
 
-To retain the old-style IDs, do not run a reindex. Instead, customize the component_identifier_format as described above to remove the underscore.
-
+To retain the old-style IDs, customize the component_identifier_format as described above before running a full reindex.
 
 ## Using Traject
 
