@@ -7,6 +7,10 @@ ArcLight's default data pipeline will index EAD2002 XML files into Solr through 
 
 The conventions used in those configs are explained in the [Traject README](https://github.com/traject/traject/blob/master/README.md) and the [Traject docs on capturing XML](https://github.com/traject/traject/blob/master/doc/xml.md). Data is written into Solr fields. Most field names use "[dynamic fields](https://solr.apache.org/guide/solr/latest/indexing-guide/dynamic-fields.html)" and as such have suffixes like `_ssim` or `_tesm`. These indicate to Solr how the data in those fields should be indexed. Many EAD elements are intentionally captured into multiple Solr fields for different purposes.
 
+ArcLight's Solr config files, located in [/solr/conf](https://github.com/projectblacklight/arclight/tree/main/solr/conf), determine how the data within each field will be indexed, and how they should factor into search retrieval. You may wish to revise these files in your application to better suit your particular data. The two primary config files are:
+* [schema.xml](https://github.com/projectblacklight/arclight/blob/main/solr/conf/schema.xml)
+* [solrconfig.xml](https://github.com/projectblacklight/arclight/blob/main/solr/conf/solrconfig.xml)
+ 
 ## Dynamic Field Suffixes
 
 Some example field suffixes found in ArcLight, and what they signify:
