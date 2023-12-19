@@ -41,7 +41,7 @@ ArcLight's `<str name="qf">` and `<str name="pf">` sections in [solrconfig.xml](
 
 Relative [boosts are applied per field](https://solr.apache.org/guide/solr/latest/query-guide/dismax-query-parser.html#qf-query-fields-parameter) using `^`, e.g., `title_tesim^100` means a hit in the title field is 100x more important in scoring than a hit in the catch-all `text` field.
 
-You may wish to apply larger boosts in the [Phrase Fields (`pf`)](https://solr.apache.org/guide/solr/latest/query-guide/dismax-query-parser.html#pf-phrase-fields-parameter) configuration. This will help ensure that for multi-term queries the scoring boost will be higher if the terms appear in close proximity to each other in the document.
+There are larger boosts applied in the [Phrase Fields (`pf`)](https://solr.apache.org/guide/solr/latest/query-guide/dismax-query-parser.html#pf-phrase-fields-parameter) configuration. This helps ensure that for multi-term queries the scoring boost will be higher when the terms appear in close proximity to each other in the document.
 
 ## Minimum Should Match (mm)
 ArcLight includes a basic config for [Solr's mm parameter](https://solr.apache.org/guide/solr/latest/query-guide/dismax-query-parser.html#mm-minimum-should-match-parameter) in [solrconfig.xml](https://github.com/projectblacklight/arclight/blob/main/solr/conf/solrconfig.xml) that indicates how many terms in a multi-term query need to match in a document to return it as a hit. This can be revised as needed for local implementations. E.g.,:
@@ -72,10 +72,10 @@ The Solr fields included in **Place** search, and their relative boosts, are set
   place_teim
 </str>
 <str name="pf_place">
-  place_teim
+  place_teim^2
 </str>
 ```
-You may wish to boost [Phrase Field (`pf`)](https://solr.apache.org/guide/solr/latest/query-guide/dismax-query-parser.html#pf-phrase-fields-parameter) matches higher with `^`.
+Here again, there is a higher boost (`^`) applied for matches in the [Phrase Field (`pf`)](https://solr.apache.org/guide/solr/latest/query-guide/dismax-query-parser.html#pf-phrase-fields-parameter). In a multi-term query, the proximity of those terms within the matching documents impacts the relevance score.
 
 ## Collections and Components
 For each EAD file indexed, you'll have one Solr doc that encodes all the collection-level description (from the `<archdesc>` level), then one Solr doc for each individual component therein (`<c>`, `<c01>`, `<c02>`, etc.), with the corresponding component-level description encoded. When you search ArcLight using the default All Results view, you're searching all component and collection "documents" together -- they are all interleaved.  You will see a linked breadcrumb trail in each result to help give a sense of the component's context within its collection.
