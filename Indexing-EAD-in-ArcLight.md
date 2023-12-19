@@ -91,12 +91,34 @@ An example of a correctly configured form looks like this:
 
 ## Indexing a single file
 
-We can now use the `arclight:index` task in ArcLight to index our EAD.
+ArcLight now uses [Traject](https://github.com/traject/traject) for indexing EAD XML files. We can use the `traject` command to index our EAD.
+
+
+```sh
+REPOSITORY_ID=nlm bundle exec traject -u http://127.0.0.1:8983/solr/blacklight-core -i xml -c lib/arclight/traject/ead2_config.rb eads/alphaomegaalpha.xml
+```
+Traject requires arguments that specify XML input, the Solr instance, the path to the EAD file, and the path to the ArcLight Traject config file. Optionally, you can specify a `REPOSITORY_ID` environment variable to index an EAD under a certain repository.
+
+* `-i xml` specifies that we are indexing an XML file
+* `-u` denotes the URL to the Solr core
+* `-c` denotes the path to the [Arclight Traject config file](https://github.com/projectblacklight/arclight/blob/main/lib/arclight/traject/ead2_config.rb)
+    * If you installed ArcLight as a gem, you can use `$GEM_HOME` to find the location.
+    * The config file should be at `$GEM_HOME/gems/arclight-x.x.x/lib/arclight/traject/ead2_config.rb`
+ * If you are running from within a cloned repo, the config file is at `lib/arclight/traject/ead2_config.rb`
+* `PATH` the path to the XML file you are indexing
+* (optional) `REPOSITORY_ID=` environment variable for indexing an EAD file under a repository [as defined in `repositories.yml`](https://github.com/projectblacklight/arclight/wiki/Indexing-EAD-in-ArcLight#repository-configuration).
+
+Optionally, you can shorten this command a bit by using the `rails arclight:index` task, which will find the config file for you.
 
 ```bash
-FILE=./eads/alphaomegaalpha.xml REPOSITORY_ID=nlm bundle exec rake arclight:index
-Loading ./eads/alphaomegaalpha.xml into index...
-Indexed ./eads/alphaomegaalpha.xml (in 0.837 secs).
+FILE=eads/alphaomegaalpha.xml SOLR_URL=http://127.0.0.1:8983/solr/blacklight-core REPOSITORY_ID=nlm bundle exec rails arclight:index
+```
+You can then store the arguments as environment variables.
+
+```
+SOLR_URL=http://127.0.0.1:8983/solr/blacklight-core
+REPOSITORY_ID=nlm
+FILE=eads/alphaomegaalpha.xml bundle exec rails arclight:index
 ```
 
 ## Adding more finding aids and repositories
@@ -228,10 +250,3 @@ To incorporate the changes merged in [this PR](https://github.com/projectblackli
 
 To retain the old-style IDs, customize the component_identifier_format as described above before running a full reindex.
 
-## Using Traject
-
-Traject is the adopted new way forward for indexing content into ArcLight.
-
-```sh
-bundle exec traject -u http://127.0.0.1:8983/solr/blacklight-core -i xml -c lib/arclight/traject/ead2_config.rb spec/fixtures/ead/sample/large-components-list.xml
-```
