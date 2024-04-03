@@ -36,6 +36,8 @@ In [solrconfig.xml](https://github.com/projectblacklight/arclight/blob/main/solr
 <requestHandler name="search" class="solr.SearchHandler" default="true">
 ```
 
+[This spreadsheet](https://docs.google.com/spreadsheets/d/1ccN3l3mZD7al-7c21pkaY8yVYa-i_cZ5jDMlMGTQLrk/edit#gid=0) also provides an overview of Solr fields and their EAD sources. Updated April 2, 2024.
+
 ### Query Fields (`qf`), Phrase Fields (`pf`), and Boosts
 ArcLight's `<str name="qf">` and `<str name="pf">` sections in [solrconfig.xml](https://github.com/projectblacklight/arclight/blob/main/solr/conf/solrconfig.xml) list the fields that are searched by default. Note that these include the catch-all `text`, but also list others, either because they are not copied into `text` or because they warrant additional boosting for relevance ranking.
 
