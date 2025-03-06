@@ -55,7 +55,7 @@ cd my-app
 You can then run the ArcLight rails application using the following command:
 
 ```bash
-rails s
+bin/dev
 ```
 
 By default, the ArcLight application will be accessible at <http://localhost:3000/>. The server can be stopped by pressing <kbd>CTRL</kbd>+<kbd>c</kbd>
