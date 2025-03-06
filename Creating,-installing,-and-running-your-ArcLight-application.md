@@ -6,7 +6,7 @@ To create your ArcLight application, you can start by running the ArcLight gener
 
 ```bash
 # switch out "my-app" for the location you want to install the application to
-rails new my-app -m https://raw.githubusercontent.com/projectblacklight/arclight/main/template.rb
+rails new my-app -m https://raw.githubusercontent.com/projectblacklight/arclight/main/template.rb --css bootstrap -a propshaft -j importmap
 ```
 This will create a new ArcLight application in a directory `my-app` and it takes a few minutes.
 
