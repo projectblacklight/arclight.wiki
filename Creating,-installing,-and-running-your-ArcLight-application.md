@@ -21,7 +21,7 @@ bundle install
 
 ### Bundling CSS
 
-If you are using `cssbundling-rails` you need to get the SASS files from npm. You can do this by adding:
+If you are using `cssbundling-rails` you need to get the SASS files from npm. The latest Arclight generator will do this for you by default. Otherwise, you can do this by adding:
 ```bash
 npm install arclight # or yarn add arclight
 ```
