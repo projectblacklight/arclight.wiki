@@ -36,6 +36,6 @@ The **Collection** facet uses `collection_ssim`: the finding aid’s title, copi
 
 ## Upgrading
 
-Position-based `collection?` was introduced in [#1674](https://github.com/projectblacklight/arclight/pull/1674). Earlier versions checked the descriptive level.
+Position-based `collection?` was introduced in [#1674](https://github.com/projectblacklight/arclight/pull/1674), included in v2.0 of Arclight. Earlier versions checked the descriptive level.
 
 [#1762](https://github.com/projectblacklight/arclight/pull/1762) replaced the forced top-level `level_ssm` value `"collection"` and the extra `"Collection"` facet value with the EAD-derived label. Reindex after upgrading. Replace uses of the **Level** facet’s `Collection` value to find all top-level documents with `component_level_isim:0`. Also review customizations that expect lowercase `"collection"` or depend on top-level CSS classes or JSON types derived from the old label.
