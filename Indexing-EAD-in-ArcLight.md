@@ -1,5 +1,7 @@
 Now that you have your ArcLight application up and running, we need to index data into it.
 
+ArcLight indexes each finding aid as a top-level document with nested component documents. For how this structure differs from EAD levels of description and relates to the Collection and Level facets, see [Collections vs. levels of description](https://github.com/projectblacklight/arclight/wiki/Collections-vs.-levels-of-description).
+
 ## EAD requirements
 
 Currently, ArcLight's indexer expects the following:
