@@ -82,6 +82,8 @@ Here again, there is a higher boost (`^`) applied for matches in the [Phrase Fie
 ## Collections and Components
 For each EAD file indexed, you'll have one Solr doc that encodes all the collection-level description (from the `<archdesc>` level), then one Solr doc for each individual component therein (`<c>`, `<c01>`, `<c02>`, etc.), with the corresponding component-level description encoded. When you search ArcLight using the default All Results view, you're searching all component and collection "documents" together -- they are all interleaved.  You will see a linked breadcrumb trail in each result to help give a sense of the component's context within its collection.
 
+Here, “collection” means the finding aid’s top-level document, regardless of its EAD level of description. For how to distinguish these concepts in code and Solr queries, see [Collections vs. levels of description](https://github.com/projectblacklight/arclight/wiki/Collections-vs.-levels-of-description).
+
 ### Grouping Results by Collection
 One aspect of ArcLight that is distinct from other Blacklight apps is that search results can be grouped by collection.
 
